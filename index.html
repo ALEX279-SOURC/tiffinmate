@@ -3,31 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TiffinMate</title>
+  <title>TiffinMate — Vendor Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    * { -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Poppins', sans-serif; background-color: #0c1d29; margin: 0; overflow-x: hidden; }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #07131c;
+      margin: 0;
+      overflow: hidden;
+      user-select: none;
+    }
 
+    /* Hide scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Steam Animation */
     @keyframes steamFloat {
-      0% { opacity: 0; transform: translateY(0) scaleX(0.9); }
-      40% { opacity: 0.6; }
-      100% { opacity: 0; transform: translateY(-40px) scaleX(1.3); }
+      0% { opacity: 0; transform: translateY(4px) scaleX(0.8); }
+      45% { opacity: 0.75; }
+      100% { opacity: 0; transform: translateY(-38px) scaleX(1.35); }
     }
     .steam-line {
       position: absolute;
       width: 4px;
-      height: 25px;
-      background: linear-gradient(to top, rgba(255,255,255,0.7), transparent);
-      border-radius: 50%;
+      height: 26px;
+      background: linear-gradient(to top, rgba(255,255,255,0.85), transparent);
+      border-radius: 999px;
       filter: blur(1.5px);
-      animation: steamFloat 2.2s infinite ease-out;
+      animation: steamFloat 2.1s infinite ease-out;
     }
-    .steam-1 { left: 40%; animation-delay: 0s; }
-    .steam-2 { left: 52%; animation-delay: 0.8s; }
-    .steam-3 { left: 62%; animation-delay: 1.4s; }
+    .steam-1 { left: 36%; animation-delay: 0s; }
+    .steam-2 { left: 50%; animation-delay: 0.7s; }
+    .steam-3 { left: 64%; animation-delay: 1.3s; }
 
+    /* Floating subtle idle motion for open tiffin */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-slow { animation: gentleFloat 3.2s ease-in-out infinite; }
+
+    /* Splash Slide Transition */
     #splash-container {
       transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
       will-change: transform;
@@ -35,208 +54,496 @@
     .slide-up-exit {
       transform: translateY(-100%) !important;
     }
+
+    /* Metallic Steel Gradients */
+    .steel-body {
+      background: linear-gradient(90deg, #8fa0aa 0%, #e2e8ec 28%, #ffffff 48%, #cfd8dc 72%, #6c7f89 100%);
+    }
+    .steel-lid {
+      background: linear-gradient(135deg, #ffffff 0%, #cfd8dc 45%, #78909c 85%, #546e7a 100%);
+    }
   </style>
 </head>
-<body class="w-screen h-screen overflow-hidden flex flex-col">
+<body class="w-screen h-screen flex flex-col text-white">
 
-  <!-- SPLASH SCREEN (100% Fullscreen Viewport) -->
-  <div id="splash-container" class="fixed inset-0 z-50 flex flex-col w-full h-full bg-[#0c1d29]">
+  <!-- ==================== 1. SPLASH SCREEN ==================== -->
+  <div id="splash-container" class="fixed inset-0 z-50 flex flex-col w-full h-full bg-[#091822]">
     
-    <!-- Top Orange Card Section -->
-    <div class="relative w-full h-[66%] bg-[#f9941e] rounded-b-[42px] shadow-2xl flex flex-col items-center justify-between pt-12 pb-6 px-6">
+    <!-- Top Vibrant Orange Hero Card -->
+    <div class="relative w-full h-[65%] bg-gradient-to-b from-[#ffa12e] to-[#f5860c] rounded-b-[44px] shadow-[0_20px_50px_rgba(249,148,30,0.28)] flex flex-col items-center justify-between pt-10 pb-7 px-6 overflow-hidden">
       
-      <!-- Tiffin Visual Area -->
-      <div class="relative w-full flex-1 flex items-center justify-center">
+      <!-- Subtle Background Glow -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-white/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Top Pill Badge -->
+      <div class="z-10 bg-black/15 backdrop-blur-md px-3.5 py-1 rounded-full border border-black/10">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-black/90">Vendor Edition</span>
+      </div>
+
+      <!-- Tiffin Visual Stage -->
+      <div class="relative w-full flex-1 flex items-center justify-center my-2">
         
-        <!-- Closed Tiffin (Active for first 3s) -->
+        <!-- STATE A: Closed Tiffin (First 3 Seconds) -->
         <div id="tiffin-closed" class="relative flex flex-col items-center transition-all duration-700">
-          <div class="absolute -top-7 w-20 h-10 flex justify-center pointer-events-none">
+          <!-- Hot Steam -->
+          <div class="absolute -top-8 w-24 h-12 flex justify-center pointer-events-none">
             <span class="steam-line steam-1"></span>
             <span class="steam-line steam-2"></span>
             <span class="steam-line steam-3"></span>
           </div>
 
-          <div class="relative w-28 h-40 flex flex-col items-center drop-shadow-2xl">
-            <!-- Steel Handle Frame -->
-            <div class="absolute -inset-x-3.5 top-1 bottom-1 border-[4px] border-[#a0aab2] rounded-full pointer-events-none z-10 shadow-sm"></div>
-            
-            <!-- Tier 1 Top + Lid -->
-            <div class="w-24 h-12 bg-gradient-to-r from-[#cfd8dc] via-[#f5f7f8] to-[#90a4ae] rounded-t-2xl border border-white/60 relative flex items-center justify-center shadow-inner">
-              <div class="w-10 h-2 bg-gradient-to-b from-[#78909c] to-[#455a64] rounded-full"></div>
+          <div class="relative w-28 h-44 flex flex-col items-center drop-shadow-[0_18px_18px_rgba(0,0,0,0.35)]">
+            <!-- Top Handle Arch -->
+            <div class="w-14 h-4 border-[4px] border-b-0 border-[#546e7a] rounded-t-full -mb-0.5 z-0"></div>
+            <!-- Side Locking Rods -->
+            <div class="absolute -inset-x-3 top-3.5 bottom-2 border-[3.5px] border-[#cfd8dc] rounded-2xl pointer-events-none z-20 shadow-sm flex items-center justify-between">
+              <div class="w-1.5 h-6 bg-[#455a64] rounded-full -ml-1"></div>
+              <div class="w-1.5 h-6 bg-[#455a64] rounded-full -mr-1"></div>
             </div>
-            <!-- Tier 2 -->
-            <div class="w-24 h-12 bg-gradient-to-r from-[#b0bec5] via-[#ffffff] to-[#78909c] border-y border-[#78909c] relative flex items-center justify-center">
-              <div class="w-7 h-2.5 bg-[#d32f2f] rounded-sm text-[6px] font-bold text-white flex items-center justify-center tracking-tighter">
-                TIFFIN
+            
+            <!-- Lid -->
+            <div class="w-26 h-3.5 steel-body rounded-t-xl border-b border-[#607d8b] z-10 shadow-sm" style="width: 102px;"></div>
+            
+            <!-- Tier 1 -->
+            <div class="w-24 h-11 steel-body border-b border-[#78909c] relative flex items-center justify-center">
+              <div class="w-8 h-1.5 bg-black/10 rounded-full"></div>
+            </div>
+            
+            <!-- Tier 2 (Branded) -->
+            <div class="w-24 h-11 steel-body border-b border-[#78909c] relative flex items-center justify-center">
+              <div class="px-2 py-0.5 bg-[#d32f2f] rounded text-[6.5px] font-extrabold text-white tracking-wider shadow-sm">
+                TIFFINMATE
               </div>
             </div>
+            
             <!-- Tier 3 Bottom -->
-            <div class="w-24 h-14 bg-gradient-to-r from-[#90a4ae] via-[#eceff1] to-[#607d8b] rounded-b-xl border border-white/40 shadow-md"></div>
-            <!-- Base Shadow -->
-            <div class="w-24 h-3 bg-black/25 rounded-full blur-[4px] mt-1"></div>
+            <div class="w-24 h-12 steel-body rounded-b-2xl border-b-2 border-[#455a64] shadow-md"></div>
+            
+            <!-- Floor Shadow -->
+            <div class="w-24 h-3 bg-black/30 rounded-full blur-[5px] mt-2"></div>
           </div>
         </div>
 
-        <!-- Open Tiffin (Appears smoothly after 3s) -->
+        <!-- STATE B: Open Tiffin Tiers (After 3 Seconds) -->
         <div id="tiffin-open" class="absolute inset-0 flex items-center justify-center opacity-0 scale-90 pointer-events-none transition-all duration-700 ease-out">
-          <div class="relative w-72 h-56 flex items-center justify-center">
+          <div class="relative w-72 h-56 flex items-center justify-center float-slow">
             
-            <!-- Tier 1 Top (Paneer Curry) -->
-            <div class="absolute top-2 w-28 h-20 rounded-2xl bg-gradient-to-r from-[#cfd8dc] via-[#f5f7f8] to-[#90a4ae] border-2 border-white/80 shadow-xl overflow-hidden flex flex-col items-center">
-              <div class="w-full h-8 bg-gradient-to-b from-[#e65100] via-[#ff6f00] to-[#bf360c] rounded-t-lg relative flex items-center justify-center p-1">
-                <span class="w-3.5 h-3.5 bg-[#fff9c4] rounded-sm border border-yellow-200 shadow-sm"></span>
-                <span class="w-3 h-3 bg-[#fffde7] rounded-sm ml-1.5 shadow-sm"></span>
-                <span class="w-1.5 h-1.5 bg-green-500 rounded-full ml-1"></span>
+            <!-- Tier 1 Top: Paneer Masala -->
+            <div class="absolute top-1 w-28 h-20 rounded-2xl steel-body border-2 border-white/90 shadow-2xl overflow-hidden flex flex-col items-center">
+              <div class="w-full h-9 bg-gradient-to-b from-[#d84315] via-[#ef6c00] to-[#bf360c] relative flex items-center justify-center gap-1.5 px-2 shadow-inner">
+                <span class="w-3.5 h-3.5 bg-[#fff9c4] rounded-sm rotate-12 shadow-sm border border-amber-200"></span>
+                <span class="w-3 h-3 bg-[#fffde7] rounded-sm -rotate-6 shadow-sm"></span>
+                <span class="w-3.5 h-3.5 bg-[#fff9c4] rounded-sm rotate-45 shadow-sm"></span>
+                <span class="w-2 h-2 bg-emerald-500 rounded-full absolute top-1.5 right-3"></span>
               </div>
-              <div class="w-7 h-2.5 bg-[#d32f2f] rounded-sm text-[6px] font-bold text-white flex items-center justify-center mt-3">
-                TIFFIN
-              </div>
-            </div>
-
-            <!-- Tier 2 Left (Rice/Pulao) -->
-            <div class="absolute left-1 bottom-4 w-28 h-18 rounded-2xl bg-gradient-to-r from-[#b0bec5] via-[#ffffff] to-[#78909c] border-2 border-white/70 shadow-lg overflow-hidden">
-              <div class="w-full h-8 bg-[#fff59d] flex items-center justify-center relative">
-                <span class="w-2 h-1 bg-[#8d6e63] rounded-full mx-0.5"></span>
-                <span class="w-2 h-1 bg-[#5d4037] rounded-full mx-0.5"></span>
-                <span class="w-2 h-2 bg-green-600 rounded-full"></span>
+              <div class="px-2 py-0.5 bg-[#d32f2f] rounded text-[6px] font-extrabold text-white tracking-wider mt-2.5 shadow-sm">
+                TIFFINMATE
               </div>
             </div>
 
-            <!-- Tier 3 Right (Paratha/Roti) -->
-            <div class="absolute right-1 bottom-4 w-28 h-16 rounded-2xl bg-gradient-to-r from-[#90a4ae] via-[#eceff1] to-[#78909c] border-2 border-white/70 shadow-lg overflow-hidden flex items-center justify-center">
-              <div class="w-20 h-10 bg-[#ffe082] rounded border border-[#ffb300] flex items-center justify-center transform rotate-6">
-                <div class="w-16 h-0.5 bg-[#b26a00] my-0.5 opacity-70"></div>
+            <!-- Tier 2 Left: Jeera Rice / Pulao -->
+            <div class="absolute left-1 bottom-5 w-28 h-18 rounded-2xl steel-body border-2 border-white/80 shadow-xl overflow-hidden">
+              <div class="w-full h-8 bg-gradient-to-b from-[#fffde7] to-[#fff59d] flex items-center justify-center gap-1 relative shadow-inner">
+                <span class="w-2 h-0.5 bg-[#5d4037] rounded-full rotate-45"></span>
+                <span class="w-2 h-2 bg-emerald-600 rounded-full"></span>
+                <span class="w-2 h-0.5 bg-[#5d4037] rounded-full -rotate-12"></span>
+                <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
               </div>
+              <div class="h-9"></div>
             </div>
 
-            <!-- Detached Lid in front -->
-            <div class="absolute left-14 bottom-1 w-20 h-20 rounded-full bg-gradient-to-br from-[#ffffff] via-[#b0bec5] to-[#546e7a] border-4 border-white/90 shadow-2xl flex items-center justify-center transform -rotate-12">
-              <div class="w-8 h-3 bg-[#455a64] rounded-full shadow-inner border border-white/40"></div>
+            <!-- Tier 3 Right: Hot Rotis / Paratha -->
+            <div class="absolute right-1 bottom-5 w-28 h-18 rounded-2xl steel-body border-2 border-white/80 shadow-xl overflow-hidden">
+              <div class="w-full h-8 bg-[#5d4037]/20 flex items-center justify-center relative">
+                <div class="w-20 h-9 bg-gradient-to-br from-[#ffe082] to-[#ffca28] rounded-full border border-[#ffa000] flex flex-col items-center justify-center rotate-6 shadow-sm">
+                  <span class="w-10 h-0.5 bg-[#b26a00]/60 rounded-full mb-1"></span>
+                  <span class="w-12 h-0.5 bg-[#b26a00]/60 rounded-full"></span>
+                </div>
+              </div>
+              <div class="h-9"></div>
+            </div>
+
+            <!-- Detached Steel Lid -->
+            <div class="absolute left-16 bottom-0 w-20 h-20 rounded-full steel-lid border-[3px] border-white shadow-2xl flex items-center justify-center -rotate-12">
+              <div class="w-8 h-2.5 bg-gradient-to-b from-[#455a64] to-[#263238] rounded-full shadow-md border border-white/30"></div>
             </div>
           </div>
         </div>
 
       </div>
 
-      <!-- Typography -->
+      <!-- Brand Title & Tagline -->
       <div class="text-center z-10">
-        <h1 class="text-4xl font-black text-black tracking-tight leading-none drop-shadow-sm">
+        <h1 class="text-4xl font-black text-[#091822] tracking-tight leading-none">
           TiffinMate
         </h1>
-        <p class="text-xs font-semibold text-black/80 tracking-wide mt-2">
-          Smart Tiffin & Daily Delivery
+        <p class="text-xs font-semibold text-[#091822]/80 tracking-wide mt-1.5">
+          Smart Tiffin & Daily Route Manager
         </p>
       </div>
     </div>
 
-    <!-- Bottom Dark Navy Section -->
+    <!-- Bottom Dark Navy Action Area -->
     <div class="flex-1 w-full flex flex-col items-center justify-center px-6">
       <button 
         id="btn-start" 
         onclick="slideOpenDashboard()"
-        class="w-full max-w-sm h-14 bg-[#f9941e] hover:bg-[#ff9e2e] active:scale-[0.98] text-black font-extrabold text-base rounded-2xl shadow-xl flex items-center justify-between px-6 transition-all duration-200"
+        class="group w-full max-w-sm h-15 py-2 bg-[#f9941e] hover:bg-[#ffa233] active:scale-[0.98] text-[#091822] font-extrabold text-base rounded-2xl shadow-[0_10px_25px_rgba(249,148,30,0.3)] flex items-center justify-between pl-6 pr-2.5 transition-all duration-200"
       >
-        <span>Vendor Dashboard</span>
-        <div class="w-10 h-10 rounded-full bg-black/15 flex items-center justify-center">
-          <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+        <div class="text-left">
+          <span class="block text-base font-extrabold leading-tight">Open Vendor Hub</span>
+          <span class="block text-[11px] font-semibold text-black/70">48 Active Tiffins Today</span>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-[#091822] text-[#f9941e] flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
           </svg>
         </div>
       </button>
 
-      <span class="text-[11px] text-gray-400 font-medium tracking-wide mt-3">
-        Click to slide open vendor portal
-      </span>
+      <div class="flex items-center gap-2 mt-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-[11px] text-gray-400 font-medium tracking-wide">
+          Lunch Shift Live • Tap to manage deliveries
+        </span>
+      </div>
     </div>
   </div>
 
-  <!-- VENDOR DASHBOARD HOME SCREEN -->
-  <div id="home-dashboard" class="w-full h-full flex flex-col bg-[#07131c] text-white overflow-y-auto">
-    <!-- Header -->
-    <div class="bg-[#0c1d29] px-5 pt-8 pb-4 border-b border-gray-800 flex items-center justify-between sticky top-0 z-20">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-[#f9941e]">Vendor Portal</span>
-        <h2 class="text-xl font-bold text-white">TiffinMate Hub</h2>
+  <!-- ==================== 2. VENDOR DASHBOARD ==================== -->
+  <div id="home-dashboard" class="w-full h-full flex flex-col bg-[#07131c] text-white overflow-hidden">
+    
+    <!-- Sticky App Top Bar -->
+    <header class="bg-[#0c1d29]/95 backdrop-blur-md px-5 pt-6 pb-4 border-b border-white/10 flex items-center justify-between z-20">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f9941e] to-[#d97706] flex items-center justify-center text-[#07131c] font-black text-lg shadow-md">
+          TM
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#f9941e]">Lunch Shift</span>
+            <span class="text-gray-600">•</span>
+            <span class="text-[10px] text-gray-400 font-medium">Today</span>
+          </div>
+          <h2 class="text-lg font-extrabold text-white leading-tight">TiffinMate Hub</h2>
+        </div>
       </div>
-      <button onclick="resetSplash()" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg border border-white/20 text-gray-200">
-        Replay Splash
+
+      <button 
+        onclick="resetSplash()" 
+        title="Replay Splash Screen"
+        class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-gray-300 transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+        </svg>
       </button>
-    </div>
+    </header>
 
-    <!-- Quick Stats -->
-    <div class="grid grid-cols-3 gap-3 p-4">
-      <div class="bg-[#0e2230] p-3 rounded-xl border border-gray-800 text-center">
-        <p class="text-[10px] text-gray-400">Total Active</p>
-        <p class="text-lg font-bold text-[#f9941e]">48</p>
-      </div>
-      <div class="bg-[#0e2230] p-3 rounded-xl border border-gray-800 text-center">
-        <p class="text-[10px] text-gray-400">Delivered</p>
-        <p class="text-lg font-bold text-emerald-400">32</p>
-      </div>
-      <div class="bg-[#0e2230] p-3 rounded-xl border border-gray-800 text-center">
-        <p class="text-[10px] text-gray-400">Pending</p>
-        <p class="text-lg font-bold text-amber-300">16</p>
-      </div>
-    </div>
-
-    <!-- Daily Deliveries -->
-    <div class="flex-1 px-4 pb-6 space-y-3">
-      <h3 class="text-sm font-semibold text-gray-300">Today's Delivery Route</h3>
+    <!-- Scrollable Main Content -->
+    <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-28 space-y-5">
       
-      <div class="bg-[#0e2230] p-3.5 rounded-xl border border-gray-800 flex items-center justify-between">
-        <div>
-          <p class="text-sm font-bold">Rohan Sharma</p>
-          <p class="text-xs text-gray-400">Flat 402, Royal Residency • Lunch</p>
+      <!-- Summary Progress Card -->
+      <section class="bg-gradient-to-br from-[#102736] to-[#0b1b26] p-4 rounded-2xl border border-white/10 shadow-lg">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <p class="text-xs text-gray-400 font-medium">Shift Completion</p>
+            <p class="text-xl font-extrabold text-white mt-0.5">
+              <span id="stat-delivered">32</span> <span class="text-sm font-normal text-gray-400">/ 48 Tiffins</span>
+            </p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-[#f9941e]/15 text-[#f9941e] text-xs font-bold border border-[#f9941e]/30">
+            67% Done
+          </span>
         </div>
-        <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-medium">Delivered</span>
-      </div>
 
-      <div class="bg-[#0e2230] p-3.5 rounded-xl border border-gray-800 flex items-center justify-between">
-        <div>
-          <p class="text-sm font-bold">Amit Patel</p>
-          <p class="text-xs text-gray-400">Office 12B, Tech Park • Lunch</p>
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-[#07131c] rounded-full overflow-hidden p-0.5 border border-white/5">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-[#f9941e] to-emerald-400 rounded-full transition-all duration-500" style="width: 67%;"></div>
         </div>
-        <span class="text-xs bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-full font-medium">On Way</span>
-      </div>
 
-      <div class="bg-[#0e2230] p-3.5 rounded-xl border border-gray-800 flex items-center justify-between">
-        <div>
-          <p class="text-sm font-bold">Priya Mehta</p>
-          <p class="text-xs text-gray-400">A-14, Greenwoods • Dinner</p>
+        <!-- Mini 3-Col Breakdown -->
+        <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-white/5 text-center">
+          <div>
+            <p class="text-[10px] text-gray-400 uppercase tracking-wider">Total</p>
+            <p class="text-sm font-extrabold text-white">48</p>
+          </div>
+          <div class="border-x border-white/10">
+            <p class="text-[10px] text-gray-400 uppercase tracking-wider">Delivered</p>
+            <p id="mini-delivered" class="text-sm font-extrabold text-emerald-400">32</p>
+          </div>
+          <div>
+            <p class="text-[10px] text-gray-400 uppercase tracking-wider">Pending</p>
+            <p id="mini-pending" class="text-sm font-extrabold text-amber-300">16</p>
+          </div>
         </div>
-        <span class="text-xs bg-gray-700 text-gray-300 px-2.5 py-1 rounded-full font-medium">Pending</span>
-      </div>
-    </div>
+      </section>
+
+      <!-- Search & Filter Bar -->
+      <section class="space-y-3">
+        <!-- Search Input -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input 
+            id="search-input"
+            type="text" 
+            oninput="filterDeliveries()"
+            placeholder="Search worker, flat, or company..." 
+            class="w-full bg-[#0e2230] text-sm text-white placeholder-gray-500 pl-10 pr-4 py-3 rounded-xl border border-white/10 focus:outline-none focus:border-[#f9941e] transition"
+          />
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button onclick="setFilter('all', this)" class="filter-pill active-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#f9941e] text-[#07131c] transition whitespace-nowrap">
+            All (4)
+          </button>
+          <button onclick="setFilter('pending', this)" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0e2230] text-gray-300 border border-white/10 transition whitespace-nowrap">
+            Pending
+          </button>
+          <button onclick="setFilter('onway', this)" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0e2230] text-gray-300 border border-white/10 transition whitespace-nowrap">
+            On Way
+          </button>
+          <button onclick="setFilter('delivered', this)" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0e2230] text-gray-300 border border-white/10 transition whitespace-nowrap">
+            Delivered
+          </button>
+        </div>
+      </section>
+
+      <!-- Delivery Cards List -->
+      <section id="delivery-list" class="space-y-3">
+        
+        <!-- Card 1: On Way -->
+        <div class="delivery-card bg-[#0e2230] p-4 rounded-2xl border-l-4 border-l-amber-400 border border-white/10 space-y-3 transition-all" data-status="onway" data-name="amit patel tech park">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 font-bold text-sm flex items-center justify-center border border-amber-500/20">
+                AP
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Amit Patel</h4>
+                <p class="text-xs text-gray-400 mt-0.5">Office 12B, Tech Park • <span class="text-amber-300 font-medium">Veg Full</span></p>
+              </div>
+            </div>
+            <span class="status-badge text-[11px] bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-full font-semibold">
+              On Way
+            </span>
+          </div>
+
+          <!-- Quick Action Row -->
+          <div class="flex items-center gap-2 pt-2 border-t border-white/5">
+            <button onclick="showToast('Calling Amit Patel...')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+            </button>
+            <button onclick="markDelivered(this)" class="flex-1 py-2 px-3 rounded-xl bg-[#f9941e] hover:bg-[#ffa233] active:scale-[0.98] text-[#07131c] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+              <span>Mark Delivered</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Pending -->
+        <div class="delivery-card bg-[#0e2230] p-4 rounded-2xl border-l-4 border-l-gray-500 border border-white/10 space-y-3 transition-all" data-status="pending" data-name="priya mehta greenwoods">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white/10 text-gray-200 font-bold text-sm flex items-center justify-center border border-white/10">
+                PM
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Priya Mehta</h4>
+                <p class="text-xs text-gray-400 mt-0.5">A-14, Greenwoods • <span class="text-gray-300 font-medium">Mini Tiffin</span></p>
+              </div>
+            </div>
+            <span class="status-badge text-[11px] bg-gray-700/80 text-gray-300 px-2.5 py-1 rounded-full font-semibold">
+              Pending
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-white/5">
+            <button onclick="showToast('Calling Priya Mehta...')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+            </button>
+            <button onclick="markDelivered(this)" class="flex-1 py-2 px-3 rounded-xl bg-[#f9941e] hover:bg-[#ffa233] active:scale-[0.98] text-[#07131c] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+              <span>Mark Delivered</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Delivered -->
+        <div class="delivery-card bg-[#0e2230]/75 p-4 rounded-2xl border-l-4 border-l-emerald-400 border border-white/10 space-y-2 transition-all" data-status="delivered" data-name="rohan sharma royal residency">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 font-bold text-sm flex items-center justify-center border border-emerald-500/20">
+                RS
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Rohan Sharma</h4>
+                <p class="text-xs text-gray-400 mt-0.5">Flat 402, Royal Residency • <span class="text-emerald-300 font-medium">12:04 PM</span></p>
+              </div>
+            </div>
+            <span class="status-badge text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-semibold">
+              Delivered ✓
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 4: Delivered -->
+        <div class="delivery-card bg-[#0e2230]/75 p-4 rounded-2xl border-l-4 border-l-emerald-400 border border-white/10 space-y-2 transition-all" data-status="delivered" data-name="vikram desai techno gear">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 font-bold text-sm flex items-center justify-center border border-emerald-500/20">
+                VD
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Vikram Desai</h4>
+                <p class="text-xs text-gray-400 mt-0.5">Gate 2, Industrial Estate • <span class="text-emerald-300 font-medium">11:52 AM</span></p>
+              </div>
+            </div>
+            <span class="status-badge text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-semibold">
+              Delivered ✓
+            </span>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Bottom Thumb-Friendly Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 bg-[#0c1d29]/95 backdrop-blur-lg border-t border-white/10 px-6 py-2.5 flex items-center justify-around z-30">
+      <button onclick="showToast('Route View Active')" class="flex flex-col items-center gap-1 text-[#f9941e]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+        </svg>
+        <span class="text-[10px] font-bold">Route</span>
+      </button>
+
+      <!-- Raised Center QR Button -->
+      <button onclick="showToast('QR Scanner — Ready for next upgrade!')" class="-mt-7 w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ffa12e] to-[#e67e00] text-[#07131c] shadow-[0_8px_20px_rgba(249,148,30,0.4)] flex items-center justify-center active:scale-95 transition border-4 border-[#07131c]">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+        </svg>
+      </button>
+
+      <button onclick="showToast('Monthly Tally — Ready for next upgrade!')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+        </svg>
+        <span class="text-[10px] font-semibold">Tally</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#132c3d] text-white text-xs font-semibold px-4 py-2.5 rounded-full border border-[#f9941e]/40 shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+    Action updated
   </div>
 
   <script>
+    let currentFilter = 'all';
+    let deliveredCount = 32;
+    let pendingCount = 16;
+
     // 3-second auto-open tiffin animation
-    window.addEventListener('load', () => {
+    function runTiffinAnimation() {
+      const closed = document.getElementById('tiffin-closed');
+      const open = document.getElementById('tiffin-open');
+
+      closed.style.display = 'flex';
+      closed.classList.remove('opacity-0', 'scale-75');
+      open.classList.add('opacity-0', 'scale-90', 'pointer-events-none');
+      open.classList.remove('opacity-100', 'scale-100');
+
       setTimeout(() => {
-        const closed = document.getElementById('tiffin-closed');
-        const open = document.getElementById('tiffin-open');
-        
         closed.classList.add('opacity-0', 'scale-75');
-        closed.classList.remove('opacity-100');
-        
         setTimeout(() => {
           closed.style.display = 'none';
           open.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
           open.classList.add('opacity-100', 'scale-100');
         }, 300);
       }, 3000);
-    });
-
-    // Slide up splash into dashboard
-    function slideOpenDashboard() {
-      const splash = document.getElementById('splash-container');
-      splash.classList.add('slide-up-exit');
     }
 
-    // Reset back to splash for testing
+    window.addEventListener('load', runTiffinAnimation);
+
+    function slideOpenDashboard() {
+      document.getElementById('splash-container').classList.add('slide-up-exit');
+    }
+
     function resetSplash() {
-      const splash = document.getElementById('splash-container');
-      splash.classList.remove('slide-up-exit');
+      document.getElementById('splash-container').classList.remove('slide-up-exit');
+      runTiffinAnimation();
+    }
+
+    // Filter Pills
+    function setFilter(status, btn) {
+      currentFilter = status;
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0e2230] text-gray-300 border border-white/10 transition whitespace-nowrap';
+      });
+      btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#f9941e] text-[#07131c] transition whitespace-nowrap';
+      filterDeliveries();
+    }
+
+    // Search + Status Filter
+    function filterDeliveries() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      document.querySelectorAll('.delivery-card').forEach(card => {
+        const status = card.getAttribute('data-status');
+        const name = card.getAttribute('data-name');
+        const matchesStatus = currentFilter === 'all' || status === currentFilter;
+        const matchesQuery = name.includes(query);
+        card.style.display = (matchesStatus && matchesQuery) ? 'block' : 'none';
+      });
+    }
+
+    // One-Tap Mark Delivered
+    function markDelivered(btn) {
+      const card = btn.closest('.delivery-card');
+      card.setAttribute('data-status', 'delivered');
+      card.classList.remove('border-l-amber-400', 'border-l-gray-500');
+      card.classList.add('border-l-emerald-400', 'bg-[#0e2230]/75');
+
+      const badge = card.querySelector('.status-badge');
+      badge.className = 'status-badge text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-semibold';
+      badge.textContent = 'Delivered ✓';
+
+      // Remove action row smoothly
+      btn.parentElement.remove();
+
+      // Update counters
+      deliveredCount++;
+      pendingCount--;
+      document.getElementById('stat-delivered').textContent = deliveredCount;
+      document.getElementById('mini-delivered').textContent = deliveredCount;
+      document.getElementById('mini-pending').textContent = pendingCount;
+      document.getElementById('progress-bar').style.width = Math.round((deliveredCount / 48) * 100) + '%';
+
+      showToast('Tiffin marked as Delivered ✓');
+      filterDeliveries();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
     }
   </script>
 </body>
